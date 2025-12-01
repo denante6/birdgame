@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bird Game - Клан Голубиный | Присоединяйтесь к нашему сообществу</title>
+    
+    <!-- Мета-теги для SEO и индексации -->
+    <meta name="description" content="Присоединяйтесь к клану Голубиный в игре Bird Game! Станьте частью активного сообщества игроков, участвуйте в турнирах и получайте бонусы.">
+    <meta name="keywords" content="Bird Game, игра, клан, Голубиный, голуби, птицы, онлайн-игра, мобильная игра, игровое сообщество, турниры">
+    <meta name="author" content="Bird Game Community">
+    
+    <!-- Open Graph теги для соцсетей -->
+    <meta property="og:title" content="Bird Game - Клан Голубиный">
+    <meta property="og:description" content="Присоединяйтесь к клану Голубиный в игре Bird Game! Станьте частью нашей стаи.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://birdgame-clan.ru">
+    <meta property="og:image" content="https://birdgame-clan.ru/images/preview.jpg">
+    <meta property="og:locale" content="ru_RU">
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Bird Game - Клан Голубиный">
+    <meta name="twitter:description" content="Присоединяйтесь к клану Голубиный в игре Bird Game!">
+    <meta name="twitter:image" content="https://birdgame-clan.ru/images/twitter-preview.jpg">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🕊️</text></svg>">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🕊️</text></svg>">
+    
+    <!-- Стили и шрифты встроены в документ -->
+    <style>
+        /* Основные стили */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header стили */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-weight: bold;
+        }
+
+        .logo-icon {
+            color: #87CEEB;
+            font-size: 2.5rem;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .logo-text {
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(to right, #87CEEB, #4682B4);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 1.1rem;
+        }
+
+        .avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #87CEEB, #4682B4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        /* Основной контент */
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 40px;
+            align-items: center;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .game-preview {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .game-title {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            color: #87CEEB;
+        }
+
+        .game-description {
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+            color: #e0e0e0;
+        }
+
+        .game-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #87CEEB;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+
+        /* Приглашение в клан */
+        .clan-invitation {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(135, 206, 235, 0.3);
+            text-align: center;
+        }
+
+        .clan-name {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: #87CEEB;
+        }
+
+        .clan-tag {
+            display: inline-block;
+            background: rgba(135, 206, 235, 0.2);
+            padding: 5px 15px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            color: #87CEEB;
+            border: 1px solid rgba(135, 206, 235, 0.5);
+        }
+
+        .clan-description {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            color: #e0e0e0;
+        }
+
+        .clan-motto {
+            font-style: italic;
+            color: #87CEEB;
+            margin: 15px 0;
+            font-size: 1.2rem;
+            padding: 10px;
+            border-left: 3px solid #87CEEB;
+            background: rgba(135, 206, 235, 0.1);
+        }
+
+        .clan-members {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .member {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .member-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #87CEEB, #4682B4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+            border: 3px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .member-name {
+            font-size: 0.9rem;
+            color: #ccc;
+        }
+
+        .member-role {
+            font-size: 0.7rem;
+            color: #87CEEB;
+            margin-top: 2px;
+        }
+
+        /* Кнопка */
+        .join-button {
+            background: linear-gradient(to right, #87CEEB, #4682B4);
+            color: #fff;
+            border: none;
+            padding: 18px 40px;
+            font-size: 1.4rem;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .join-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(70, 130, 180, 0.6);
+        }
+
+        /* Футер */
+        footer {
+            margin-top: 60px;
+            text-align: center;
+            padding: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        /* Анимации */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        @keyframes fly {
+            0% { transform: translateX(-100px) translateY(0); }
+            50% { transform: translateX(calc(50vw - 50px)) translateY(-30px); }
+            100% { transform: translateX(calc(100vw + 100px)) translateY(0); }
+        }
+
+        /* Уведомление */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(to right, #87CEEB, #4682B4);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transform: translateX(150%);
+            transition: transform 0.5s ease;
+            z-index: 1000;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .features {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .feature {
+            background: rgba(135, 206, 235, 0.1);
+            padding: 10px 15px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            border: 1px solid rgba(135, 206, 235, 0.3);
+        }
+
+        /* Адаптивность */
+        @media (max-width: 480px) {
+            .logo-text { font-size: 1.5rem; }
+            .game-title, .clan-name { font-size: 2rem; }
+            .join-button { padding: 15px 30px; font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Schema.org разметка для SEO -->
+        <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "Organization",
+            "name": "Клан Голубиный - Bird Game",
+            "description": "Игровой клан в онлайн-игре Bird Game",
+            "url": "https://birdgame-clan.ru",
+            "logo": "https://birdgame-clan.ru/images/logo.png",
+            "member": [
+                {
+                    "@type": "Person",
+                    "name": "ГолубьВожак"
+                },
+                {
+                    "@type": "Person",
+                    "name": "БелыйГолубь"
+                }
+            ]
+        }
+        </script>
+
+        <header>
+            <div class="logo">
+                <div class="logo-icon">🕊️</div>
+                <div class="logo-text">BIRD GAME</div>
+            </div>
+            <div class="user-info">
+                <div class="avatar">👤</div>
+                <div>
+                    <div>Игрок: <strong>SkyHunter</strong></div>
+                    <div>Уровень: <strong>24</strong></div>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <section class="game-preview" itemscope itemtype="https://schema.org/VideoGame">
+                <h1 class="game-title" itemprop="name">BIRD GAME</h1>
+                <p class="game-description" itemprop="description">
+                    Отправляйтесь в захватывающее приключение в мире парящих птиц! 
+                    Преодолевайте препятствия, собирайте бонусы и сражайтесь с другими игроками. 
+                    Присоединяйтесь к кланам, чтобы участвовать в эпических битвах и достичь вершин рейтинга.
+                </p>
+                <div class="game-stats">
+                    <div class="stat">
+                        <span class="stat-value">1.2M</span>
+                        <span class="stat-label">Игроков</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-value">85K</span>
+                        <span class="stat-label">Кланов</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-value">9.4</span>
+                        <span class="stat-label">Рейтинг</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="clan-invitation" itemscope itemtype="https://schema.org/Organization">
+                <h2 class="clan-name" itemprop="name">ГОЛУБИНЫЙ</h2>
+                <div class="clan-tag" itemprop="alternateName">#ГОЛУБЬ</div>
+                
+                <p class="clan-description" itemprop="description">
+                    Клан <strong>Голубиный</strong> — сообщество мирных, но сильных игроков, которые ценят 
+                    командную работу и взаимопомощь. Мы верим, что настоящая сила в единстве, как в стае голубей.
+                </p>
+                
+                <div class="clan-motto" itemprop="slogan">
+                    "В единстве — наша сила, в полёте — наша свобода!"
+                </div>
+                
+                <div class="features">
+                    <div class="feature">🛡️ Защита новичков</div>
+                    <div class="feature">🏆 Еженедельные турниры</div>
+                    <div class="feature">🎁 Бонусы для участников</div>
+                    <div class="feature">👥 Активное сообщество</div>
+                </div>
+                
+                <div class="clan-members">
+                    <div class="member">
+                        <div class="member-avatar">👑</div>
+                        <div class="member-name">ГолубьВожак</div>
+                        <div class="member-role">Лидер</div>
+                    </div>
+                    <div class="member">
+                        <div class="member-avatar">🪶</div>
+                        <div class="member-name">БелыйГолубь</div>
+                        <div class="member-role">Заместитель</div>
+                    </div>
+                    <div class="member">
+                        <div class="member-avatar">🧭</div>
+                        <div class="member-name">СизыйКрыл</div>
+                        <div class="member-role">Наставник</div>
+                    </div>
+                    <div class="member">
+                        <div class="member-avatar">⚡</div>
+                        <div class="member-name">БыстрыйКлюв</div>
+                        <div class="member-role">Воин</div>
+                    </div>
+                    <div class="member">
+                        <div class="member-avatar">❤️</div>
+                        <div class="member-name">МирнаяПтица</div>
+                        <div class="member-role">Дипломат</div>
+                    </div>
+                </div>
+                
+                <button class="join-button" id="joinButton">
+                    🕊️ ВСТУПИТЬ В КЛАН
+                </button>
+                
+                <div style="margin-top: 20px; color: #87CEEB;">
+                    ℹ️ Мест осталось: <strong>3</strong>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Bird Game © 2023. Присоединяйтесь к нашему сообществу!</p>
+            <p>Клан <strong>Голубиный</strong> ищет активных игроков. Станьте частью нашей стаи!</p>
+            <p style="margin-top: 10px;">
+                🕊️ <span style="color: #87CEEB;">Мир • Единство • Полёт</span> 🕊️
+            </p>
+        </footer>
+    </div>
+
+    <div class="notification" id="notification">
+        ✅ Вы успешно вступили в клан <strong>Голубиный</strong>! Добро пожаловать в стаю!
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const joinButton = document.getElementById('joinButton');
+            const notification = document.getElementById('notification');
+            
+            joinButton.addEventListener('click', function() {
+                const button = this;
+                const originalText = button.innerHTML;
+                
+                button.innerHTML = '⏳ ОБРАБОТКА...';
+                button.disabled = true;
+                
+                setTimeout(() => {
+                    notification.classList.add('show');
+                    
+                    button.innerHTML = '✅ ВЫ В КЛАНЕ!';
+                    button.style.background = 'linear-gradient(to right, #32CD32, #228B22)';
+                    button.disabled = true;
+                    
+                    const spotsLeft = document.querySelector('.clan-invitation strong');
+                    let spots = parseInt(spotsLeft.textContent);
+                    if (spots > 0) {
+                        spotsLeft.textContent = spots - 1;
+                    }
+                    
+                    const userInfo = document.querySelector('.user-info div');
+                    const clanInfo = document.createElement('div');
+                    clanInfo.innerHTML = 'Клан: <strong>Голубиный</strong>';
+                    userInfo.appendChild(clanInfo);
+                    
+                    const clanMembers = document.querySelector('.clan-members');
+                    const newMember = document.createElement('div');
+                    newMember.className = 'member';
+                    newMember.innerHTML = `
+                        <div class="member-avatar" style="background: linear-gradient(135deg, #98FB98, #32CD32);">
+                            ➕
+                        </div>
+                        <div class="member-name">SkyHunter</div>
+                        <div class="member-role">Новичок</div>
+                    `;
+                    clanMembers.appendChild(newMember);
+                    
+                    setTimeout(() => {
+                        notification.classList.remove('show');
+                    }, 5000);
+                }, 1500);
+            });
+            
+            // Простая анимация появления
+            const elements = document.querySelectorAll('.game-preview, .clan-invitation');
+            elements.forEach((el, index) => {
+                el.style.opacity = '0';
+                setTimeout(() => {
+                    el.style.transition = 'opacity 0.8s ease';
+                    el.style.opacity = '1';
+                }, 300 + index * 300);
+            });
+        });
+    </script>
+</body>
+</html>
